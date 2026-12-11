@@ -1,19 +1,26 @@
 # Kill AI Slop Skill
 
-Eliminate generic AI-generated design patterns, detectable AI writing, broken responsive layouts, and template mobile UI across websites, apps, and product copy.
+Surgically remove AI slop from existing websites, mobile apps, and product copy **without redesigning or flattening brand identity**, and enforce clean anti-slop standards on greenfield builds.
+
+## How It Works: Two Strict Modes
+
+- **Mode 1 (Existing Site / App: Surgical Cleanup Default):** Locks existing brand typography, layout topology, hero composition, navbar style, and visual atmosphere. Removes only actual AI slop and craft defects (banned copy, sparkle/crown badge clutter, overlapping toasts, fake metrics, broken media, rail/zoom-out bugs, mobile leaks/overflows, wrong OG previews).
+- **Mode 2 (Greenfield Build):** Applies the 19-part Anti-AI Slop Design System as a disciplined starting baseline without making new products look bland or generic.
 
 ## Included Modules
 
-1. **The Anti-AI Slop Design System** ([design-system.md](references/design-system.md))
-   - 19-part mandatory design standard: colour caps (max 4 background shades, 1 accent), typography scale (max 2 UI families, 4–5 sizes), 4/8px spacing, flat editorial surfaces, single icon family, restrained motion, WCAG 2.2 AA accessibility, 9-step decision workflow, 11-point review, and The 6 Golden Rules.
-2. **Web Engineering & Full-Site Audits** ([web-anti-slop.md](references/web-anti-slop.md))
-   - Unified `--shell-max` rails across `1512x868`, `2560x1350` zoom-out, and mobile `375x812`; bounded hero height; honest centered corner-resizable frames with zero overlay HUDs; zero-width-jump copy states; self-hosted local fonts; collapsible code viewers; hero OpenGraph/Twitter previews under `300 KB`.
+1. **Core Router & Mode Guardrails** ([SKILL.md](SKILL.md))
+   - Enforces the Side-by-Side Identity Test so existing sites are polished surgically, never flattened into bare wireframes.
+2. **Web Surgical Audit Playbook** ([web-anti-slop.md](references/web-anti-slop.md))
+   - Explicit Keep-vs-Kill matrix, zero-jump copy pills, honest corner-resizable frames without overlay HUDs, unified `--shell-max` zoom-out rails (`2560x1350`), bounded hero height, and `< 300 KB` hero OpenGraph/Twitter previews.
 3. **Mobile UI Craft** ([mobile-anti-slop.md](references/mobile-anti-slop.md))
-   - Flutter, React Native, SwiftUI, and Compose craft: native springs and `CustomPainter` zero-dependency geometry, controlled/uncontrolled controller ownership and `dispose()`, `.withValues(alpha:)` non-deprecated APIs, semantic `ColorScheme` light/dark parity, `44–48dp` hit targets, `SafeArea`/`RenderFlex` safety, and verified screenshots.
-4. **Anti-AI-Slop Writing Directive v2 & Banned Markers** ([writing-directive.md](references/writing-directive.md), [banned-words.md](references/banned-words.md))
+   - Flutter, React Native, SwiftUI, and Compose craft: native springs, `CustomPainter` zero-dependency geometry, controlled/uncontrolled controller ownership and `dispose()`, `.withValues(alpha:)` non-deprecated APIs, semantic `ColorScheme` parity, `44–48dp` hit targets, and `SafeArea`/`RenderFlex` safety.
+4. **The Anti-AI Slop Design System** ([design-system.md](references/design-system.md))
+   - Complete 19-part greenfield baseline + Golden Rules cleanly scoped so it never triggers unrequested redesigns on existing brands.
+5. **Anti-AI-Slop Writing Directive v2 & Banned Markers** ([writing-directive.md](references/writing-directive.md), [banned-words.md](references/banned-words.md))
    - Full banned vocabulary, phrases, openers, model-specific tells, era vocabulary, sentence-length variation, parataxis ban, punctuation caps, and voice calibration.
-5. **Automated Static Auditor & Test Suite** ([audit_ai_slop.py](scripts/audit_ai_slop.py), [test_audit_ai_slop.py](scripts/test_audit_ai_slop.py))
-   - Zero-dependency Python 3 scanner and unit test suite checking prose, design-system CSS/JSX, and mobile code.
+6. **Automated Static Auditor & Test Suite** ([audit_ai_slop.py](scripts/audit_ai_slop.py), [test_audit_ai_slop.py](scripts/test_audit_ai_slop.py))
+   - Zero-dependency Python 3 scanner and `unittest` suite checking prose, web/CSS/JSX, and mobile code.
 
 ## Installation
 

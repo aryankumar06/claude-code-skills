@@ -1,247 +1,179 @@
 # The Anti-AI Slop Design System
 
-Mandatory design rules for all AI agents.
+Foundational design rules for AI agents building new interfaces from scratch (**Mode 2: Greenfield**), and non-destructive hygiene standards when auditing existing products (**Mode 1: Surgical Anti-Slop**).
+
+> **CRITICAL SCOPE RULE — NEVER REDESIGN AN EXISTING SITE**
+>
+> - **When auditing an existing website or app (Mode 1):** Do **NOT** apply the greenfield aesthetic restrictions (flat surfaces, no gradients, no pills, no floating navbars, no dark atmospheric backdrops, font swaps) to tear down or simplify an existing brand's design. Preserve the product's existing visual identity, typography, layout structure, and atmosphere. Apply only non-destructive fixes: remove copy slop, decorative sparkle/emoji clutter, overlapping popups, fake metrics, broken contrast/accessibility, misaligned rails, dead callbacks, and unused code.
+> - **When designing a brand-new page or app with no existing design system (Mode 2):** Follow Sections 01–19 below as your disciplined starting baseline. Keep the goal in mind: deliberate craft and genuine visual identity, **never** turning a site into a plain, lifeless wireframe.
 
 **Design philosophy**
 
-Build websites and apps that feel thoughtfully designed by an experienced product designer, not generated from a prompt. The design should be subtle, confident, minimal, functional, and timeless. Every colour, font, component, animation, and layout decision must have a reason. Do not decorate interfaces to make them look impressive; make them impressive through composition, typography, spacing, and attention to detail.
-
-These rules apply to every new page, existing page, component, responsive layout, and redesign.
+Build websites and apps that feel thoughtfully designed by an experienced product designer, not generated from a prompt. Every colour, font, component, animation, and layout decision must have a reason. Do not decorate interfaces with generic prompt clichés to make them look "impressive"; make them impressive through composition, typography, spacing, and attention to detail.
 
 ---
 
 ## 01. Visual Identity & Design Direction
 
-- Follow a minimal, understated, editorial design direction.
-- Prioritise timeless design over current design trends.
-- Avoid the predictable AI-generated SaaS aesthetic.
-- Give every product its own visual identity and personality.
-- Use simplicity without making the interface look empty or unfinished.
+- Follow a clear, deliberate design direction that matches the product's real identity.
+- Prioritise timeless craft over generic prompt trends (especially the predictable AI SaaS boilerplate aesthetic).
+- Give every product its own visual identity and personality; simplicity must never make an interface look empty, stripped down, or generic.
 - Maintain visual consistency across all pages.
-- Prefer intentional asymmetry over repetitive, predictable compositions.
-- Use visual hierarchy instead of excessive decoration.
-- Do not introduce a design element without a clear reason.
-- The interface should feel polished without trying too hard.
+- Prefer intentional asymmetry or structured rhythm over repetitive, cookie-cutter blocks.
+- Use visual hierarchy instead of gratuitous decoration; never add a design element without a clear reason.
 
-## 02. Colour System
+## 02. Colour System (Greenfield Baseline)
 
 - Use a maximum of **4 background shades**, progressing from dark to light.
-- Establish a controlled colour palette before designing.
-- Use one primary accent colour.
-- Use neutral colours for most of the interface.
-- Maintain sufficient contrast between foreground and background.
+- Establish a controlled colour palette before designing, using mostly neutrals and one primary accent colour.
+- Maintain sufficient contrast between foreground and background (WCAG 2.2 AA).
 - Use colour to communicate hierarchy, interaction, and information.
-- Avoid unnecessarily saturated colours.
-- No neon colours.
-- No gradient backgrounds by default.
-- No rainbow gradients or multicolour text.
-- No random coloured sections.
-- No glowing borders or coloured ambient effects.
-- No unnecessary coloured backgrounds behind individual components.
+- Avoid unnecessarily saturated or neon colours, rainbow gradients, multicolour text, random coloured sections, glowing borders, or arbitrary coloured boxes behind individual components.
+- On greenfield builds, avoid gradient hero backgrounds by default unless the brand identity intentionally calls for atmospheric depth.
 
-## 03. Typography System
+## 03. Typography System (Greenfield Baseline)
 
-- Use a maximum of 2 font families (excluding a dedicated monospace face when displaying code or CLI commands).
-- Prefer professional sans-serif or carefully selected serif typography.
-- No cursive or handwritten fonts.
-- No decorative fonts without a strong brand reason.
-- Establish a consistent typography scale.
-- Use no more than 4–5 primary text sizes across the interface, excluding minor responsive adjustments.
-- Maintain deliberate font weights; do not use bold typography everywhere.
-- Avoid excessively oversized headings.
-- Avoid unnecessary uppercase text.
-- Do not abuse letter spacing.
-- Maintain comfortable line height and readable line lengths.
-- Headings should communicate meaning, not just occupy space.
-- Typography should establish hierarchy naturally.
+- Use a maximum of 2 UI font families (plus a dedicated monospace face when rendering code or CLI commands).
+- Prefer refined sans-serif or high-craft editorial serif typography; avoid cursive, handwritten, or decorative gimmick fonts without a strong brand reason.
+- Establish a consistent typography scale (4–5 primary text sizes across the interface, excluding minor responsive adjustments).
+- Maintain deliberate font weights; do not bold everything, avoid meaningless uppercase spam, do not abuse letter spacing, and keep line heights and line lengths readable.
+- Headings should communicate real meaning, not occupy empty space.
 
 ## 04. Layout & Composition
 
-- Avoid box-heavy layouts; do not put every section inside a card.
-- Do not use the same three-column card layout repeatedly.
-- Avoid repetitive heading + subtitle + cards + CTA compositions.
-- Use whitespace as an intentional design element.
-- Maintain consistent alignment and spacing with a predictable grid system.
-- Establish a clear content width and avoid unnecessarily constrained content areas.
-- Use asymmetric layouts when they improve composition.
-- Prefer clean editorial sections, structured lists, open layouts, and carefully arranged content.
-- Avoid unnecessary separators and dividers.
-- Every section must have a reason to exist; never add sections just to make a page longer.
+- Avoid box-heavy layouts; do not trap every section inside a bordered card.
+- Do not repeat the exact same three-column card layout down an entire page.
+- Avoid repetitive heading + subtitle + cards + CTA templates on every section.
+- Use whitespace as an intentional design element with predictable grids and clear content widths.
+- Prefer clean editorial sections, structured lists, open layouts, and asymmetric pairings where they strengthen comprehension.
+- Every section must earn its place; never invent filler sections just to lengthen a page.
 
 ## 05. Spacing & Geometry
 
-- Follow a consistent spacing system based on multiples of 4 or 8.
-- Maintain consistent horizontal and vertical spacing; avoid arbitrary padding and margin values.
-- Use whitespace to separate content groups and keep component proportions balanced.
-- Define consistent container widths and page margins.
-- Avoid unnecessarily large gaps between related content and do not compress unrelated elements together.
-- Maintain consistent spacing across desktop, tablet, and mobile.
+- Follow a consistent spacing scale based on multiples of 4 or 8 (`4 / 8 / 12 / 16 / 24 / 32 / 48 / 64`).
+- Avoid arbitrary padding and margin values; keep container widths and side gutters consistent across sections.
+- Group related content tightly and separate unrelated sections cleanly across desktop, tablet, and mobile.
 
-## 06. Shapes, Borders & Surfaces
+## 06. Shapes, Borders & Surfaces (Greenfield Baseline)
 
-- Prefer clean, flat surfaces.
-- Avoid excessive rounded corners; establish a consistent radius scale using square or slightly rounded geometry.
-- Avoid pill-shaped containers unless they serve a functional purpose.
-- No unnecessary borders around every element; use subtle separators only when needed.
-- Avoid excessive shadows and artificial depth.
-- No glassmorphism or excessive backdrop blur by default.
-- No floating cards with random shadows or glowing component outlines.
-- Surfaces should have a clear visual relationship with the overall page.
+- Establish a consistent radius scale across buttons, inputs, cards, and modals rather than mixing random corner radii.
+- On greenfield builds, start with clean surfaces and subtle `1px` hairlines before adding elevation or translucency.
+- Avoid unnecessary borders around every element, floating cards with muddy random shadows, excessive backdrop blur, or neon glowing outlines.
+- Use pill geometry intentionally (navigation bars, primary CTAs, compact tags) when it matches the brand grammar — never sprinkle random pill badges everywhere.
+- Never replace an existing brand's intentional glass/specular depth or pill grammar during a Mode 1 anti-slop cleanup.
 
 ## 07. Buttons & Interactive Elements
 
-- Buttons must have a clear purpose and hierarchy; do not make every button a primary CTA.
-- Use a restrained button style and avoid unnecessary pill-shaped buttons.
-- Define consistent hover, focus, active, disabled, and loading states.
-- Use meaningful interaction feedback and make clickable elements obvious.
-- Avoid unnecessary icons inside buttons; use icons only when they improve understanding.
-- Maintain consistent button dimensions and spacing.
-- Ensure all interactions work, not just look interactive.
+- Buttons must have a clear hierarchy (primary, secondary, tertiary); do not make every button a primary CTA.
+- Define consistent hover, focus-visible, active, disabled, and loading states.
+- Provide clear interaction feedback without causing layout shifts.
+- Add icons inside buttons only when they improve comprehension.
+- Ensure every element that looks interactive actually works.
 
 ## 08. Navigation & Information Architecture
 
-- Navigation must be simple, predictable, and easy to understand.
-- Avoid unnecessary menu items and do not overload navigation with badges and labels.
-- Use clear naming instead of marketing jargon.
-- Maintain consistent navigation across pages and make the active page or section identifiable.
-- Avoid adding unnecessary floating navigation elements.
-- Ensure mobile navigation is genuinely usable.
+- Navigation must be simple, predictable, and clear; avoid marketing jargon and redundant menu items.
+- Do not overload navigation links with `NEW` / `HOT` / crown / sparkle badge clutter.
+- Maintain consistent navigation across pages and make the active route identifiable.
+- Ensure mobile navigation is genuinely usable without blocking content.
 
 ## 09. Icons & Illustrations
 
-- Use one consistent icon family throughout the application; avoid mixing unrelated libraries.
-- Use consistent icon sizes and stroke weights.
-- Do not use emojis as replacements for professional UI icons.
-- Never add decorative icons without a purpose.
-- Avoid random abstract illustrations and generic AI-generated 3D objects.
-- Prefer real product screenshots, authentic photography, meaningful diagrams, or no illustration at all.
-- Never use illustrations merely to fill empty space.
+- Use one consistent icon family throughout the product with consistent sizes and stroke weights.
+- Do not use emojis (`✨`, `🚀`, `🔥`, `👑`) as replacements for professional UI icons.
+- Never add decorative icons without functional meaning.
+- Avoid random abstract blobs and generic AI-generated 3D objects; prefer real product screenshots, live demos, meaningful diagrams, or clean typography.
 
 ## 10. Motion & Animation
 
-- Motion must be subtle and purposeful; prefer natural transitions over dramatic animations.
-- Avoid unnecessary entrance animations and excessive scroll-triggered animations.
-- No bouncing, floating, spinning, or pulsing elements without functional justification.
-- Avoid parallax effects unless they genuinely improve the experience.
-- Use consistent easing and duration.
-- Respect reduced-motion preferences (`prefers-reduced-motion`).
-- Never sacrifice performance for animation; use motion to communicate state changes and interactions, not to decorate.
+- Motion must be subtle and purposeful; use it to communicate state changes and direct interactions, not to decorate.
+- Avoid blocking splash screens, excessive scroll-triggered entrances, and idle bouncing, floating, spinning, or pulsing elements without functional justification.
+- Use consistent easing/springs and durations, respect `prefers-reduced-motion`, and never sacrifice frame rate.
 
 ## 11. Content & Copywriting
 
-- Write like an actual product team; keep language natural, direct, and specific.
-- No unnecessary buzzwords or industry jargon.
-- Avoid generic phrases such as `"Revolutionary"`, `"Next Generation"`, `"Unlock Your Potential"`, `"Seamless Experience"`, and `"Cutting Edge"`.
-- No generic AI-generated marketing headlines, exaggerated claims, or meaningless feature descriptions.
-- Do not invent testimonials, statistics, customer logos, or product capabilities.
-- Maintain consistent tone and terminology; prioritise clarity over cleverness.
+- Write like an actual product team: natural, direct, specific, and grounded.
+- Ban AI buzzwords and cliché phrases (`"Revolutionary"`, `"Next Generation"`, `"Unlock Your Potential"`, `"Seamless Experience"`, `"Cutting Edge"`).
+- Avoid generic marketing headlines, exaggerated claims (`"perfect recall"`), and empty feature blurbs.
+- Never invent testimonials, statistics, customer logos, or product capabilities.
 
 ## 12. Images & Media
 
-- Use high-quality, relevant visual assets with consistent image treatment.
-- Avoid random stock imagery and generic AI-looking illustrations.
-- Do not use images with no contextual value or unnecessary filters and overlays.
-- Maintain consistent aspect ratios where appropriate.
-- Prioritise actual product screenshots and authentic assets when available.
+- Prioritise real product screenshots, interactive demos, and authentic assets over stock photos or generic AI illustrations.
+- Maintain consistent aspect ratios and image treatments without unnecessary overlays.
+- Verify every embedded video, image, and OpenGraph asset loads cleanly with zero broken requests.
 
 ## 13. Forms & Data Presentation
 
-- Keep forms simple and focused with clear labels and helpful validation messages.
-- Avoid unnecessary input borders and decorative containers; maintain consistent input heights and spacing.
-- Tables should prioritise readability and information density with appropriate alignment for numerical and textual data.
-- Avoid turning every data point into a separate card.
-- Provide clear empty, loading, success, and error states.
-- Never use fake data to make an interface look populated.
+- Keep forms concise with clear labels, consistent heights, and helpful validation messages.
+- Tables should prioritise scannability, tabular numeral alignment, and information density instead of turning every row into a bloated card.
+- Provide clear empty, loading, success, and error states; never fake populated data.
 
 ## 14. Responsive Design
 
-- Design for mobile, tablet, and desktop; do not simply shrink desktop layouts to fit mobile.
-- Reconsider composition for smaller screens and maintain readable typography at every breakpoint.
-- Avoid horizontal overflow, keep touch targets comfortable, and maintain consistent spacing across breakpoints.
-- Do not hide important functionality on mobile.
-- Test actual layouts rather than assuming responsiveness.
+- Design deliberately for mobile, tablet, laptop, and ultrawide/zoom-out (`2560x1350`) viewports rather than merely shrinking desktop layouts.
+- Maintain readable typography, comfortable touch targets, consistent spacing, and zero horizontal overflow at every breakpoint.
+- Test actual rendered layouts instead of assuming responsiveness.
 
 ## 15. Accessibility & Usability
 
-- Maintain WCAG 2.2 AA accessibility as the target.
-- Ensure sufficient colour contrast, support keyboard navigation, and provide visible focus states.
-- Use semantic HTML and add accessible labels to interactive elements.
-- Never rely on colour alone to communicate information.
-- Respect reduced-motion preferences and ensure readable text and usable touch targets.
+- Target WCAG 2.2 AA accessibility: sufficient colour contrast, full keyboard navigation, visible focus rings, semantic HTML, and accessible labels.
+- Never rely on colour alone to convey state.
+- Respect `prefers-reduced-motion` and dynamic font scaling.
 
 ## 16. Technical Design Consistency
 
-- Inspect the existing codebase and website before making design changes.
-- Understand the current design system before introducing new components; reuse existing tokens and components wherever possible.
-- Avoid duplicate components with slightly different styling.
-- Define reusable colours, typography, spacing, radii, shadows, and breakpoints.
-- Keep styling maintainable and predictable; do not introduce unnecessary dependencies for basic visual effects.
-- Preserve existing functionality when modifying UI and ensure visual changes do not break accessibility or performance.
+- Inspect the existing codebase, tokens, and components before editing; reuse existing patterns instead of inventing duplicates.
+- Define reusable tokens for colour, typography, spacing, radii, and container widths.
+- Do not add heavy dependencies for simple visual effects, and preserve existing functionality when cleaning up UI.
 
-## 17. Absolute Anti-AI Slop Restrictions
+## 17. Absolute Default Slop Bans (Greenfield Default; Brand Exception Applies)
 
-NEVER introduce the following by default:
+NEVER introduce these unprompted clichés by default:
 
-- No gradient hero backgrounds.
-- No neon or glowing UI.
-- No glassmorphism.
-- No random floating orbs.
-- No decorative abstract blobs.
-- No excessive rounded cards.
-- No unnecessary pills and badges.
-- No fake dashboard metrics or meaningless statistics.
-- No generic AI illustrations.
-- No excessive shadows or random animated elements.
-- No gradient text or excessive icon usage.
-- No repetitive three-card sections or giant headings without a reason.
-- No unnecessary decorative separators, generic SaaS template layouts, or unnecessary scroll effects.
-- No visual elements added just to make a page look "premium".
+- Generic rainbow/neon gradient hero backgrounds or glowing neon UI.
+- Gratuitous glassmorphism, random floating orbs, or decorative abstract blobs.
+- Unnecessary `✨` / `👑` / `NEW` pills, fake green-dot uptime badges (`"All systems normal"`), or floating popups colliding with page text.
+- Fake dashboard metrics, inflated counts (`10,000+`), or invented testimonials.
+- Generic AI 3D illustrations, muddy drop shadows, or idle bouncing/pulsing animations.
+- Gradient rainbow text, excessive icons, or repetitive three-card SaaS template sections.
+- Giant meaningless headings, decorative dividers, or filler elements added solely to look "premium".
 
-An exception is allowed only when the brand identity or a real functional requirement justifies it.
+**Exception Rule:** Intentional brand identity (such as editorial serif typography, refined obsidian/cosmic brand backdrops, specular pill navbars, or silk-grain brand canvases) and genuine functional requirements are **NOT** slop and must be preserved on existing sites.
 
 ---
 
-## 18. Mandatory Design Decision Process
+## 18. Mandatory Decision Process
 
-Before writing any UI code, AI agents MUST:
+Before writing or auditing UI code, AI agents MUST:
 
-1. Inspect the existing website, design system, components, and assets.
-2. Understand the product, audience, and purpose of the page.
-3. Establish the visual hierarchy and content structure.
-4. Identify the appropriate colour, typography, spacing, and layout system.
-5. Reuse existing components and tokens.
-6. Design the complete experience, including responsive and interaction states.
-7. Implement the interface without introducing unnecessary visual complexity.
-8. Review the finished result against these rules.
-9. Remove unnecessary decoration before shipping.
+1. Determine **Mode 1 (Existing Site Surgical Audit)** vs **Mode 2 (Greenfield Build)**.
+2. Inspect the existing live site, design system, typography, components, and assets.
+3. Understand the product, audience, and real purpose of every section.
+4. On Mode 1: lock the existing brand identity first and list *only* concrete slop defects (copy tells, decorative noise, collisions, broken media, alignment/zoom-out/a11y/metadata bugs).
+5. On Mode 2: establish controlled colour, typography, spacing, and layout tokens upfront.
+6. Reuse existing components and tokens; cover all interactive and responsive states.
+7. Verify before/after screenshots to confirm zero unrequested redesign (Mode 1) and zero unnecessary clutter (both modes).
 
-## 19. Final Design Review
+## 19. Final Review Checklist
 
-Before considering any page complete, evaluate:
+Before marking work complete, evaluate:
 
-- Does it look intentionally designed rather than AI-generated?
-- Is the visual hierarchy immediately understandable?
-- Are the colours restrained and consistent?
-- Is typography intentional?
-- Is whitespace balanced?
-- Are the components consistent?
-- Is there unnecessary card-based composition?
-- Does every visual element have a purpose?
-- Does the mobile experience feel equally considered?
-- Is the interface accessible and functional?
-- Can anything be removed without reducing usability?
-
-If the answer exposes unnecessary complexity, revise the design before shipping.
+- If this was an existing site, does it still look unmistakably like the same brand and quality standard (not stripped down or redesigned)?
+- Are genuine AI tells (cliché copy, sparkle/badge clutter, fake metrics, overlapping toasts, dead controls) cleanly gone?
+- Is the visual hierarchy immediately clear with balanced whitespace and aligned container rails?
+- Do desktop, ultrawide zoom-out, mobile, dark/light states, and OpenGraph previews all render cleanly?
+- Is accessibility (contrast, keyboard focus, semantic markup, reduced motion) intact?
 
 ---
 
 ## The Golden Rules
 
-1. **Less decoration, more intention.**
-2. **Less visual noise, more hierarchy.**
-3. **Less repetition, more composition.**
-4. **Less trend-following, more identity.**
-5. **Less unnecessary complexity, more usability.**
-6. **Remove before you add.**
+1. **Preserve identity before polishing.**
+2. **Less AI noise, more real craft.**
+3. **Less repetition, better composition.**
+4. **Fix slop surgically; never flatten good design into boring wireframes.**
+5. **Less unnecessary complexity, higher usability.**
+6. **Verify rendered pixels before shipping.**
 
-The objective is not to make every website look minimalist. The objective is to make every website look like someone with genuine design judgment made deliberate decisions. Do not design to impress other designers; design to create a genuinely good product experience.
+The objective is **not** to strip every website down to a bland minimalist template. The objective is to keep genuine design personality intact while removing everything that screams generic AI slop.
