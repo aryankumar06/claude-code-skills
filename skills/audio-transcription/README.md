@@ -45,7 +45,7 @@ The **Audio Transcription Skill** provides seamless audio-to-text conversion usi
 
 ```bash
 # Navigate to the skill directory
-cd audio-transcription-skill
+cd skills/audio-transcription
 
 # Transcribe audio to text (default output: transcription.txt)
 python scripts/transcribe_audio.py path/to/your/audio.mp3
