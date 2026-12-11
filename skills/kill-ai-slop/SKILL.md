@@ -1,67 +1,69 @@
 ---
 name: kill-ai-slop
-description: Eliminate AI slop across websites, mobile apps, and human-facing writing. Enforces banned AI vocabulary, writing cadence discipline, tactile web craft, honest interactive geometry, zoom-out container alignment, hero OpenGraph previews, and physics-driven mobile UI engineering (Flutter, React Native, SwiftUI, Compose). Use when the user asks to kill AI slop (or "kill ai slope"), remove AI slop, audit a site or mobile app, make UI or copy look crafted and authentic, or ship reusable frontend and mobile components without generic AI templates.
+description: Eliminate AI slop across design systems, websites, mobile apps, and human-facing writing. Enforces the 19-part Anti-AI Slop Design System (colour limits, typography scale, 4/8px spacing, flat editorial surfaces, WCAG 2.2 AA, reduced motion, no default gradients/glassmorphism/3-card grids), banned AI vocabulary and cadence discipline, zoom-out web rail alignment, hero OpenGraph previews, and physics-driven mobile UI engineering (Flutter, React Native, SwiftUI, Compose). Use when the user asks to kill AI slop (or "kill ai slope"), remove AI slop, audit a site or mobile app, design a clean UI, or write authentic human copy.
 ---
 
-# Kill AI Slop: God-Level Web, Mobile & Copy Craft
+# Kill AI Slop: God-Level Design System, Web, Mobile & Copy Craft
 
-Every deliverable must pass four gates before shipping: **Copy**, **Visual & Interaction Craft**, **Web Architecture & Frames**, and **Mobile UI Engineering**. Read the linked reference for your domain, run [scripts/audit_ai_slop.py](scripts/audit_ai_slop.py), and verify the live rendered output across desktop, ultrawide zoom-out, and mobile viewports.
+Every deliverable must look deliberately crafted by an experienced designer and engineer, never generated from a generic prompt. Less decoration, more intention; remove before you add.
 
-## 1. Domain Guides
+## 1. Reference Modules (Load Before Editing)
 
-- **Copy, Headlines, Docs, Social Posts, READMEs**: Read [references/banned-words.md](references/banned-words.md) and [references/writing-directive.md](references/writing-directive.md).
-- **Websites, Landing Pages, React/Next.js Apps, Design Systems**: Read [references/web-anti-slop.md](references/web-anti-slop.md).
-- **Mobile UI & Reusable Components (Flutter, React Native, SwiftUI, Compose)**: Read [references/mobile-anti-slop.md](references/mobile-anti-slop.md).
+- **Foundational Design System (Mandatory for all UI)**: Read [references/design-system.md](references/design-system.md) (Sections 01–19 + The 6 Golden Rules).
+- **Websites & Frontend Audits (React/Next.js/CSS)**: Read [references/web-anti-slop.md](references/web-anti-slop.md).
+- **Mobile UI & Reusable Widgets (Flutter/RN/SwiftUI/Compose)**: Read [references/mobile-anti-slop.md](references/mobile-anti-slop.md).
+- **Human Writing, Microcopy, Docs & Posts**: Read [references/banned-words.md](references/banned-words.md) and [references/writing-directive.md](references/writing-directive.md).
 
-## 2. Copy & Microcopy Laws
+## 2. Mandatory Pre-Code Design Process
 
-1. **Zero banned markers.** Enforce every vocabulary ban, phrase ban, canned opener, and model tell in [references/banned-words.md](references/banned-words.md).
-2. **Break AI cadence.** Never stack three uniform short sentences in a row (parataxis), never default to Rules of Three, switch passive verbs to active, vary paragraph endings, and keep em dashes to at most one per 500 words.
-3. **Clear product stance over buzzwords.** Strip generic hype copy (`"Discover, explore, and build..."`) and state the real capability directly (`"Ship Flutter app UI without the AI slop..."`).
-4. **Honest numbers and zero SaaS theater.** Replace inflated template metrics (`10,000+`, `99.9%`) with grounded figures (`2,000+`), and delete fake status pills (`"All systems normal"`), roadmap tags, and contradictory future-tense promises (`"future CLI"` when a CLI already exists).
-5. **No name/brand repetition.** Never stack `"BY AUTHOR"` kickers under a navbar that already displays author attribution, or repeat the founder's name across every footer link. Route business mail cleanly (`contact@domain`).
+Before writing UI or copy:
+1. Inspect the existing codebase, design tokens, components, and assets first; reuse what exists instead of inventing near-duplicates.
+2. Clarify the product, audience, and real purpose of every section; never add sections just to make a page longer.
+3. Lock the palette (max 4 background shades from dark to light, mostly neutrals, 1 primary accent), typography (max 2 UI font families + optional monospace for code, 4–5 text sizes), and 4px/8px spacing grid before styling.
+4. Design all states upfront: hover, focus-visible, active, disabled, empty, loading, success, error, light/dark, and mobile composition (recompose for small screens rather than shrinking desktop).
+5. Strip unnecessary decoration before shipping.
 
-## 3. Visual, Typography & Canvas Craft
+## 3. Core Rules by Domain
 
-1. **Intentional typography paired cleanly.** Combine an expressive display weight (`Outfit` `200`, self-hosted `.woff2` via `next/font/local` so builds never break offline) with a curated accent face where earned and monospace technical kickers, never default system/template font soup.
-2. **Smooth canvas transitions over harsh gradient bands.** When using rich hero washes, soften transitions through blurred multi-stop wave fields plus subtle deterministic film grain (`0.04–0.08` alpha) dissolving cleanly into the page canvas color with zero hard seam.
-3. **Restrained optical scale.** Keep pill badges subtle (`22px` avatars instead of chunky `30px+` bubbles), soften oversized watermark footers into faded bottom-clipped gradients, and respect both Default/Dark and Light themes across every border, code block, and surface.
-4. **Kill generic neon CTAs and dead terminal boxes.** Never ship blurry indigo/purple/pink glow buttons as primary CTAs. Replace clunky black command boxes with subtle translucent glass pills that run micro-animations on click (shimmer sweep, blur-slide swap, spring icon transition) while reserving exact CSS grid width so switching to `"Copied to clipboard"` never shrinks or jumps the pill.
-5. **Respect favicon & brand asset boundaries.** Keep `favicon.ico` strictly in the browser tab and metadata instead of pasting it onto page layouts as filler art.
+### A. Design System Defaults & Absolute Restrictions
+1. **Default ban list** (override only when an explicit brand identity or functional need justifies it): no gradient hero backgrounds, neon or glowing borders, glassmorphism or heavy backdrop blur, floating orbs, abstract blobs, gradient text, giant headings without meaning, excessive rounded cards, unnecessary pills/badges, bouncing/pulsing/floating idle animations, generic AI 3D illustrations, random stock photos, decorative separators, or repetitive three-card SaaS grids.
+2. **Flat, structured editorial surfaces.** Avoid boxing every section inside a card or turning every data point into a card; prefer open whitespace, clean lists, readable tables, and subtle `1px` hairlines only where needed.
+3. **One icon family, zero emoji icons.** Use consistent sizes and stroke weights from one icon set; add icons inside buttons only when they improve comprehension.
+4. **WCAG 2.2 AA & reduced motion.** Maintain contrast, keyboard navigation, visible focus states, semantic HTML, non-colour status cues, and `prefers-reduced-motion` support.
+5. **Restrained buttons & navigation.** Define a clear button hierarchy (not every button is a primary CTA), keep nav labels direct with zero badge clutter, and mark active routes cleanly.
 
-## 4. Honest Interaction & Web Architecture
+### B. Copy & Microcopy
+1. **Zero banned markers.** Never use banned words, phrases, canned openers, or model-specific tells from [references/banned-words.md](references/banned-words.md).
+2. **Human rhythm.** Break Rules of Three, break parataxis (no three consecutive short declarative sentences), mix short and long sentences, write active voice, let paragraphs stop cleanly without forced transitions, and allow at most one em dash per 500 words.
+3. **Honest specifics over hype.** Replace inflated template metrics (`10,000+`, `99.9%`), fake status dots (`"All systems normal"`), invented testimonials/logos, and stale roadmap placeholders (`"Phase 1"`, `"future CLI"`) with verified facts and real copy.
+4. **Zero name/label duplication.** Never stack redundant creator kickers under a navbar that already carries attribution, or repeat the author name across every footer link.
 
-1. **Affordance must match geometry.** Corner blueprint squares tell users they can resize width and height. Keep the box anchored centered (`margin: 0 auto`, symmetric `dx * 2` width delta so corners track the cursor 1:1), reflow internal columns dynamically as width narrows (`< 800px`, `< 540px`), and never let the card slide sideways over footer text.
-2. **Zero floating helpers over artwork.** Never place instructional drag pills, coordinate badges, or hover chrome inside/over a frame. Show active `W × H` dimensions and `Reset` outside below the border only while resizing or customized.
-3. **Static marks stay non-interactive.** Decorative company/partner logos belong in semantic `<div>`s, never focusable `<button>` elements toggling unused state.
-4. **Focused `/` landing, purposeful subpages.** Keep the homepage focused (Hero + subtle interactive frame + clean Footer). Move discovery grids, docs, contribution workflows, and community hubs to dedicated routes; never create duplicate pages (`Categories` duplicating `Explore`) or repeat the hero CLI box above the Explore filter bar.
-5. **Collapse dense source code.** Default long code viewers to ~30 lines behind an explicit expand toggle (`Show more`), preserving vertical rhythm on detail pages.
-6. **Zoom-out, Ultrawide & Mobile Rail Parity.**
-   - Unify navbar inner container, hero feature frames, subpage containers, and footer wrappers under one shared fluid cap:
-     `--shell-max: clamp(1120px, 82vw, 1520px);` and `--shell-gutter: clamp(20px, 5vw, 64px);`
-   - Cap hero vertical height (`min-height: clamp(640px, 100svh, 900px)`) so `2560x1350` monitors or `50%` browser zoom never render a `500px` blank gradient void.
-   - Tighten subpage hero bottom padding, equalize multi-column cards (`flex-1`), truncate long monospace URLs (`truncate`), and delete unused CSS classes (`topbar-subpage`, etc.) and dead button files.
-7. **Hero OpenGraph & Twitter Metadata.** Point root `openGraph.images` and `twitter.images` at a real hero capture under `300 KB`, never a single component thumbnail. Override both `og:image` and `twitter:image` on detail routes with each item's own preview.
+### C. Web Craft, Interactive Geometry & Zoom-Out Stability
+1. **Self-hosted deterministic fonts & clean media.** Bundle fonts locally (`next/font/local`) so builds never flake on external font CDNs; keep `favicon.ico` in tab metadata rather than pasting it as page art.
+2. **Zero-jump micro-feedback.** Any interactive copy or state button must reserve fixed layout width (for example an invisible CSS grid track) so switching `Copy` -> `Copied to clipboard` never shifts surrounding elements.
+3. **Honest interactive frames.** Corner squares imply centered width/height resizing (`dx * 2` symmetric delta tracking pointer 1:1) with dynamic column reflow (`< 800px`, `< 540px`), never sliding an entire box off-center over sibling text. Never float helper pills over artwork; show active `W x H` / `Reset` outside below the frame only when resizing or customized. Decorative partner logos stay non-interactive `<div>`s.
+4. **Focused `/` and clean subpages.** Keep the homepage focused, avoid duplicate routes (`Categories` vs `Explore`) or duplicate setup blocks across `/` and `/explore`, and collapse long source blocks (~30 lines + `Show more`).
+5. **Single container rail & bounded hero height.** Align navbar inner container, hero feature blocks, subpages, and footer to one shared fluid cap (`--shell-max: clamp(1120px, 82vw, 1520px)`). Cap hero height (`clamp(640px, 100svh, 900px)`) so `2560x1350` monitors or `50%` browser zoom never create a `500px` blank void. Equalize card rows (`flex-1`), truncate long URLs (`truncate`), and delete unused CSS/JSX files.
+6. **Hero OpenGraph & Twitter cards.** Root `og:image` and `twitter:image` must show an actual hero screenshot under `300 KB`, never a random component thumbnail; detail pages must override both tags with their own screenshot.
 
-## 5. Mobile UI & Reusable Component Craft (Flutter, RN, SwiftUI, Compose)
+### D. Mobile UI & Reusable Component Craft
+1. **Zero mobile AI templates.** No fake `"Good morning, Alex!"`, dummy KPI cards, neon blobs over stock scaffolds, or dead icon callbacks (`onPressed: () {}`).
+2. **Native physics & zero dependency bloat.** Use platform springs (`SpringDescription`), damped transitions, and `CustomPainter` / native Canvas paths (`dependencies: {}`) instead of bloated animation wrappers.
+3. **Production state & lifecycle hygiene.** Support controlled (`value`) and uncontrolled (`initialValue`) states plus optional external `controller`/`focusNode` via `didUpdateWidget`; dispose only internally created controllers and cancel timers in `dispose()`.
+4. **Non-deprecated modern APIs & theme parity.** Reject deprecated SDK calls (in Flutter, use `.withValues(alpha: ...)` instead of `.withOpacity(...)`, pass `--fatal-infos`, document public APIs). Drive colors from semantic `ColorScheme` tokens + explicit `<Widget>Style` light/dark presets.
+5. **Touch ergonomics & overflow safety.** Enforce `44–48dp` minimum hit targets, wrap narrow rows (`Wrap`, `Expanded` + `ellipsis`), respect `SafeArea`, keyboard `viewInsets`, and `1.5x` accessibility text scaling, and separate `component.dart` from `demo.dart`.
 
-1. **Zero AI mobile templates.** Ban `"Good morning, Alex!"`, random purple gradient orbs over empty scaffolds, fake dashboard KPIs, and decorative icon buttons with empty callbacks.
-2. **Native physics & custom canvas over package bloat.** Build spring transitions (`SpringDescription`), continuous liquid/bezier geometry (`CustomPainter`), and gestural sliders with native SDK primitives (`dependencies: {}`) instead of pulling heavy animation wrappers.
-3. **Production state & controller ownership.** Support both controlled (`value` + callback) and uncontrolled (`initialValue`) usage plus optional caller-supplied `controller`/`focusNode` via `didUpdateWidget`. Dispose only internally owned controllers and cancel timers in `dispose()`.
-4. **Non-deprecated modern SDK APIs.** Reject deprecated patterns (for Flutter: use `.withValues(alpha: ...)` instead of `.withOpacity(...)`, enforce `--fatal-infos`).
-5. **Semantic theme parity & `<Widget>Style` presets.** Drive surface, ink, outline, and accent roles from semantic tokens / `ColorScheme` plus explicit style/theme presets (`obsidian`/`light`), never raw hex walls that break theme toggles.
-6. **Ergonomics & overflow-proof responsiveness.** Give small handles `44–48dp` effective hit targets, wrap narrow horizontal rows cleanly (`Wrap` or `Expanded` + `ellipsis`), respect `SafeArea`, `viewInsets`, and `1.5x` accessibility text scaling, and verify across Phone (`375px`), Tablet (`768px`), and Desktop (`1280px`).
-7. **Component vs Demo separation + real proof.** Separate reusable component code (`component.dart`) cleanly from the showcase (`demo.dart` with live `initialLightMode` toggle), write widget tests covering interactions + narrow bounds, and capture genuine rendered `16:10` previews (`1024x640`).
+## 4. Audit, Test & Final Verification Gate
 
-## 6. Execution & Verification Loop
+Run the bundled static auditor on changed paths and verify its unit tests when editing the skill:
 
 ```bash
 python3 scripts/audit_ai_slop.py <target-path>
 ```
 
-After running the auditor:
-1. **Copy**: Confirm zero banned terms, natural cadence dispersion, and strict factual grounding.
-2. **Web**: Run typecheck, lint, clean build (`rm -rf .next out && npm run build`), inspect live renders at `1512x868`, `2560x1350`, `375x812` across Dark and Light themes, test interactive controls (`Copy`, resize handles), and verify live `og:image` / `twitter:image` headers.
-3. **Mobile**: Run formatter, `--fatal-infos` analyzer, automated widget tests (light/dark, narrow/wide, tap/focus/keyboard transitions), and inspect real rendered screenshots before shipping.
+Before shipping any change, run the full check loop:
+1. **Design Review (11-point check from `references/design-system.md`)**: Confirm visual restraint, clear hierarchy, balanced whitespace, zero unnecessary cards/decoration, accessible focus/contrast, and remove anything unnecessary.
+2. **Web Verification**: Typecheck, lint, clean build (`rm -rf .next out && npm run build`), live browser check at `1512x868`, `2560x1350` (zoom-out), and `375x812` across Dark/Light modes, interactive state verification, and `og:image` / `twitter:image` `HTTP 200` check.
+3. **Mobile Verification**: Formatter, `--fatal-infos` analyzer, widget tests across compact (`320–375px`) and wide bounds, plus real rendered Light/Dark screenshots (`16:10` or device frame).
 
-Apply every constraint silently; never announce these guidelines inside user-facing copy or UI.
+Apply all rules silently; never reference these guidelines in user-facing copy or UI.

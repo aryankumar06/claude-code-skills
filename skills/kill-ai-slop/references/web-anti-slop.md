@@ -4,8 +4,10 @@ Concrete design, copy, interaction, and layout rules distilled from auditing pro
 
 ## 1. Visual, Typography & Atmospheric Restraint
 
-- **Self-hosted typographic pairing.** Pair an explicit ultra-light display voice (for example `Outfit` `200`) with a deliberate accent face where earned (`Ranade` or equivalent) and monospace technical labels (`DM Mono`). Bundle `.woff2` files via `next/font/local` so CI builds and edge deploys never stall on external font CDNs or flash system defaults.
-- **Film-grain Silk Canvas over harsh CSS bands.** Don't settle for three-stop CSS gradients that band awkwardly across tall viewports. Soften multi-stop wave fields behind a subtle blur plus seeded bitmap film grain (`0.04–0.08` alpha) and draw a clean bottom seal matching `--paper` so hero-to-content transitions leave zero visible seam.
+Follow [design-system.md](design-system.md) by default (flat editorial surfaces, max 4 background shades, 1 primary accent, max 2 UI font families, 4/8px spacing, no default hero gradients or glassmorphism). When brand identity or a real functional requirement explicitly calls for richer visual treatment, enforce the craft standards below:
+
+- **Self-hosted typographic pairing.** Pair an explicit ultra-light display voice (for example `Outfit` `200`) with a deliberate accent face where earned and monospace technical labels (`DM Mono`). Bundle `.woff2` files via `next/font/local` so CI builds and edge deploys never stall on external font CDNs or flash system defaults.
+- **Film-grain Silk Canvas (only when a brand hero gradient is justified).** Don't settle for three-stop CSS gradients that band awkwardly across tall viewports. Soften multi-stop wave fields behind a subtle blur plus seeded bitmap film grain (`0.04–0.08` alpha) and draw a clean bottom seal matching `--paper` so hero-to-content transitions leave zero visible seam.
 - **Optical proportionality.** Keep trust pills compact (`22px` avatars, `11px` type, `whitespace-nowrap`), treat giant footer brand marks cleanly as top-to-bottom faded transparent gradients peeking from the bottom edge, and test every surface contrast in both Dark/Ocean and Light modes.
 - **Keep favicons in the tab.** Custom `favicon.ico` and `apple-touch-icon` belong in document icons, never pasted inside page sections as filler imagery.
 

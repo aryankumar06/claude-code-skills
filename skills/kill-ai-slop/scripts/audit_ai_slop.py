@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static anti-AI-slop auditor for copy, web frontends, and mobile code."""
+"""Static anti-AI-slop auditor for writing, design-system CSS/JSX, web UI, and mobile code."""
 
 from __future__ import annotations
 
@@ -46,6 +46,7 @@ BANNED_WORDS = (
     "transformative",
     "revolutionise",
     "revolutionize",
+    "revolutionary",
     "seamless",
     "seamlessly",
     "endeavour",
@@ -71,6 +72,7 @@ BANNED_WORDS = (
 )
 
 BANNED_PHRASES = (
+    r"in today['’]s \w+ \w+",
     r"it['’]s worth noting that",
     r"it['’]s important to note that",
     r"let['’]s dive in",
@@ -89,6 +91,8 @@ BANNED_PHRASES = (
     r"in a nutshell",
     r"take it to the next level",
     r"unlock the power of",
+    r"unlock your potential",
+    r"next generation",
     r"elevate your",
     r"streamline your",
     r"supercharge your",
@@ -101,22 +105,53 @@ BANNED_PHRASES = (
     r"drag frame",
 )
 
+BANNED_OPENERS = (
+    r"(?m)^(?:certainly|absolutely|sure|moreover|furthermore|additionally|interestingly|notably|importantly|indeed|overall),",
+    r"(?m)^(?:great question!|that['’]s a great point!|i['’]d be happy to|as an ai\b|as a language model\b)",
+)
+
 PROSE_EXTS = {".md", ".txt", ".mdx"}
 WEB_EXTS = {".tsx", ".jsx", ".ts", ".js", ".css", ".html"}
 MOBILE_EXTS = {".dart", ".swift", ".kt", ".kts"}
 IGNORE_DIRS = {".git", "node_modules", ".next", "out", "dist", "build", ".dart_tool", "references"}
 
 
+def _strip_code_noise(path: Path, text: str) -> str:
+    cleaned = text
+    if path.suffix in PROSE_EXTS:
+        cleaned = re.sub(r"```.*?```", "", cleaned, flags=re.S)
+        cleaned = re.sub(r"`[^`\n]+`", "", cleaned)
+    elif path.suffix in {".tsx", ".jsx", ".ts", ".js"}:
+        cleaned = re.sub(r"/\*.*?\*/", "", cleaned, flags=re.S)
+        cleaned = re.sub(r"//.*$", "", cleaned, flags=re.M)
+    return cleaned
+
+
+def detect_parataxis(prose_text: str) -> bool:
+    """Detect 3+ consecutive short declarative sentences (2-6 words each) in plain prose paragraphs."""
+    for para in re.split(r"\n\s*\n", prose_text):
+        stripped = para.strip()
+        if not stripped or stripped.startswith(("#", "-", "*", ">", "|")) or re.match(r"^\d+\.", stripped):
+            continue
+        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", stripped) if s.strip()]
+        streak = 0
+        for sent in sentences:
+            if sent.endswith("?") or "," in sent or ";" in sent or ":" in sent:
+                streak = 0
+                continue
+            words = re.findall(r"\b[\w'-]+\b", sent)
+            if 2 <= len(words) <= 6:
+                streak += 1
+                if streak >= 3:
+                    return True
+            else:
+                streak = 0
+    return False
+
+
 def scan_prose(path: Path, text: str) -> list[str]:
     findings: list[str] = []
-    prose_text = text
-    if path.suffix in PROSE_EXTS:
-        prose_text = re.sub(r"```.*?```", "", prose_text, flags=re.S)
-        prose_text = re.sub(r"`[^`\n]+`", "", prose_text)
-    elif path.suffix in {".tsx", ".jsx", ".ts", ".js"}:
-        prose_text = re.sub(r"/\*.*?\*/", "", prose_text, flags=re.S)
-        prose_text = re.sub(r"//.*$", "", prose_text, flags=re.M)
-
+    prose_text = _strip_code_noise(path, text)
     lower = prose_text.lower()
     words = re.findall(r"\b[\w'-]+\b", prose_text)
     word_count = max(1, len(words))
@@ -128,9 +163,16 @@ def scan_prose(path: Path, text: str) -> list[str]:
             findings.append(f"{path}: banned word '{word}' ({len(matches)}x)")
 
     for phrase_pat in BANNED_PHRASES:
-        matches = re.findall(phrase_pat, lower)
-        if matches:
+        if re.search(phrase_pat, lower):
             findings.append(f"{path}: banned phrase matching /{phrase_pat}/")
+
+    if path.suffix in PROSE_EXTS:
+        for opener_pat in BANNED_OPENERS:
+            if re.search(opener_pat, lower):
+                findings.append(f"{path}: banned AI opener matching /{opener_pat}/")
+
+        if detect_parataxis(prose_text):
+            findings.append(f"{path}: parataxis detected (3+ consecutive short declarative sentences)")
 
     em_dashes = prose_text.count("—")
     allowed_em = max(1, word_count // 500)
@@ -146,6 +188,9 @@ def scan_prose(path: Path, text: str) -> list[str]:
             f"{path}: exclamation density too high ({exclamations} in {word_count} words; max {allowed_excl})"
         )
 
+    if path.suffix in PROSE_EXTS and len(re.findall(r"(?m)^\s*(?:✅|🔥|🚀|✨|💡)", prose_text)) >= 3:
+        findings.append(f"{path}: emoji bullet stack detected (use plain bullets or prose)")
+
     return findings
 
 
@@ -154,6 +199,14 @@ def scan_web(path: Path, text: str) -> list[str]:
 
     if re.search(r"from-indigo-\d+\s+via-purple-\d+\s+to-pink-\d+", text):
         findings.append(f"{path}: rainbow indigo/purple/pink CTA gradient detected (slop pattern)")
+
+    if re.search(r"bg-gradient-to-[trbl]{1,2}[^\n\"']*(?:bg-clip-text|text-transparent)", text) or re.search(
+        r"(?:bg-clip-text|text-transparent)[^\n\"']*bg-gradient-to-[trbl]{1,2}", text
+    ):
+        findings.append(f"{path}: gradient text detected (avoid unless brand identity explicitly requires it)")
+
+    if re.search(r"\banimate-(?:bounce|pulse)\b", text) and "skeleton" not in path.name.lower() and "loading" not in text.lower():
+        findings.append(f"{path}: decorative idle animation (animate-bounce/animate-pulse) without loading context")
 
     if "100dvh" in text and "clamp(" not in text and "min(" not in text:
         findings.append(f"{path}: unbounded min-height/height 100dvh can leave zoom-out voids; bound with clamp()/min()")
@@ -179,6 +232,9 @@ def scan_mobile(path: Path, text: str) -> list[str]:
     if path.suffix == ".dart":
         if ".withOpacity(" in text:
             findings.append(f"{path}: deprecated .withOpacity(); use .withValues(alpha: ...)")
+
+        if re.search(r"\b(?:onPressed|onTap)\s*:\s*\(\s*\)\s*\{\s*\}", text):
+            findings.append(f"{path}: dead empty callback (onPressed/onTap: () {{}})")
 
         has_controller = bool(
             re.search(r"\b(AnimationController|TextEditingController|FocusNode|ScrollController)\b", text)
@@ -213,9 +269,39 @@ def collect_files(target: Path) -> list[Path]:
     return sorted(files)
 
 
+def audit_file(path: Path, mode: str = "auto") -> list[str]:
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return []
+
+    findings: list[str] = []
+    suffix = path.suffix.lower()
+
+    run_prose = mode == "prose" or (mode == "auto" and suffix in (PROSE_EXTS | {".tsx", ".jsx", ".html"}))
+    run_web = mode == "web" or (mode == "auto" and suffix in WEB_EXTS)
+    run_mobile = mode == "mobile" or (mode == "auto" and suffix in MOBILE_EXTS)
+
+    if run_prose:
+        findings.extend(scan_prose(path, text))
+    if run_web:
+        findings.extend(scan_web(path, text))
+    if run_mobile:
+        findings.extend(scan_mobile(path, text))
+    return findings
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Audit copy, web UI, and mobile code for AI slop patterns.")
+    parser = argparse.ArgumentParser(
+        description="Audit writing, design-system CSS/JSX, web UI, and mobile code for AI slop."
+    )
     parser.add_argument("target", nargs="?", default=".", help="File or directory to audit")
+    parser.add_argument(
+        "--mode",
+        choices=("auto", "prose", "web", "mobile"),
+        default="auto",
+        help="Restrict audit checks to a specific domain",
+    )
     args = parser.parse_args()
 
     target = Path(args.target).resolve()
@@ -225,20 +311,8 @@ def main() -> int:
 
     files = collect_files(target)
     all_findings: list[str] = []
-
     for path in files:
-        try:
-            text = path.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
-            continue
-
-        suffix = path.suffix.lower()
-        if suffix in PROSE_EXTS or suffix in {".tsx", ".jsx", ".html"}:
-            all_findings.extend(scan_prose(path, text))
-        if suffix in WEB_EXTS:
-            all_findings.extend(scan_web(path, text))
-        if suffix in MOBILE_EXTS:
-            all_findings.extend(scan_mobile(path, text))
+        all_findings.extend(audit_file(path, mode=args.mode))
 
     if all_findings:
         print(f"Found {len(all_findings)} anti-AI-slop warning(s):")
