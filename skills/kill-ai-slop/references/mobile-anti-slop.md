@@ -1,40 +1,45 @@
 # Mobile UI Anti-AI-Slop Standards (Flutter, React Native, SwiftUI, Compose)
 
-Concrete craft standards for eliminating generic AI template slop from mobile screens and reusable UI components. Grounded in real Flutter component architecture (`flutter_loom` widgets, physics interactions, and multi-device preview validation).
+Engineering and design craft rules for eliminating generic AI template slop from mobile screens and reusable UI component libraries. Grounded in reusable Flutter widget architecture, native canvas physics, strict analyzer discipline, and multi-viewport verification.
 
 ## 1. Mobile AI Slop Patterns to Ban
 
-- **Template dashboard clutter.** Never default to `"Good morning, Alex!"`, generic rounded stat pills (`+12.4%`), unearned charts, or empty profile chips ripped from generic Dribbble clones.
-- **Gratuitous neon glassmorphism.** Stop slapping multi-stop purple/pink gradient meshes, blurred orbs, and low-contrast `Colors.white.withOpacity(0.1)` cards onto stock `Scaffold` screens without intentional design grammar.
-- **Decorative dead widgets.** Never ship search bars that cannot focus/type, avatar stacks that don't load cleanly, bookmark icons with no callback, or hardcoded mock timestamps everywhere without clean component parameters.
-- **Inflated dummy counts & fake badges.** Keep counts honest (`0`, real item count, or parameterized `badgeCount`), with zero fake urgency tags (`"HOT"`, `"NEW ✨"`, `"AI POWERED"`) unless explicitly requested.
-- **Unscoped external dependencies.** Do not pull heavy animation or SVG packages into a reusable mobile widget when native platform primitives (`CustomPainter` / Canvas, `AnimationController`, Core Animation, Reanimated) implement the effect cleanly with zero dependency weight.
+- **Template dashboard chrome.** Never default to `"Good morning, Alex!"`, unearned sparklines, rounded gradient stat chips (`+12.4%`), or boilerplate `"Welcome back"` greeting cards.
+- **Gratuitous neon glassmorphism.** Stop slapping multi-stop purple/pink gradient meshes, blurred floating orbs, or washed-out low-contrast cards over stock `Scaffold`s without real visual grammar.
+- **Decorative dead widgets.** Never ship unfocusable search bars, dead notification bells, hardcoded dummy dates, or icon buttons with empty `onPressed: () {}` handlers.
+- **Inflated dummy badges & urgency clutter.** Keep counters realistic (`0`, real data count, or configurable props) with zero unsolicited `"HOT"`, `"NEW"`, or `"AI"` sparkle tags.
+- **Heavy package bloat for simple visuals.** Never add bloated third-party animation or SVG dependencies to reusable widgets when native SDK drawing (`CustomPainter`, Core Animation, Reanimated primitives) achieves smoother visuals with zero external dependencies (`dependencies: {}`).
 
-## 2. Motion, Physics & Tactile Craft
+## 2. Physics, Custom Canvas & Interaction Craft
 
-- **Physics over brittle linear timelines.** Prefer critically damped or tuned springs (`SpringDescription` / bouncy spring curves, velocity-driven drag transitions) for drawers, expanding search pills, swipe-to-action sliders, and detachable surfaces rather than mechanical `200ms` ease-in-out toggles.
-- **Continuous geometry instead of abrupt pops.** When morphing containers (for example an expanding pill with a detaching circular badge or metaball neck), compute smooth geometric bridges in `CustomPainter` / Canvas driven by animation value rather than hiding/showing unrelated widgets mid-transition.
-- **Strict controller lifecycle.** Every `AnimationController`, `TextEditingController`, `FocusNode`, `ScrollController`, and timer created inside stateful widgets must be cleanly canceled/disposed inside `dispose()`, with `mounted` guards before post-await `setState`.
-- **Keyboard & focus discipline.** Expanding search inputs must request focus cleanly on open, keep disabled overlays unclickable (`AbsorbPointer`/`IgnorePointer` or conditional focus), and preserve controlled (`value` + `onValueChange`) vs uncontrolled state cleanly.
+- **Tuned springs over stiff linear curves.** Drive expanding pills, sheets, detachable badges, and sliders with tuned spring physics (`SpringDescription(mass: 1.0, stiffness: 270, damping: 22)` or damped deceleration) rather than mechanical `200ms` ease-in-out pops.
+- **Continuous geometry instead of abrupt widget swaps.** When shapes separate or morph (like a search pill detaching a circular icon bubble via a liquid neck), paint smooth cubic bezier bridges in `CustomPainter` driven continuously by animation progress.
+- **Smooth keyboard & focus orchestration.** Expanding search controls must request focus reliably when opened, block accidental hits when collapsed (`AbsorbPointer`/`IgnorePointer` or `enabled` guards), expose keyboard action hints (`TextInputAction.search`), and include fast clear controls when non-empty.
 
-## 3. Token-Driven Visual Discipline
+## 3. Reusable Component API & Lifecycle Hygiene
 
-- **Derive from `Theme.of(context)` (`ColorScheme`), never raw hex walls.** Reusable components must adapt gracefully between Light and Dark themes without invisible text or washed-out borders. Use surface/onSurface/outline tokens paired with optional explicit color overrides.
-- **Micro-typography hierarchy.** Limit visible hierarchy per card/row to clear contrast layers (title, concise metadata, supporting action). Never wrap every row in a thick bordered box inside another bordered box (nested card inception).
-- **Subtle optical alignment.** Optical pill padding (`horizontal` > `vertical`), consistent corner radii scale (`8 / 12 / 16 / 999` pills), hairline `1px` dividers at low alpha rather than harsh gray boxes.
+- **Pure domain models + style customization classes.** Separate data models (`@immutable`) and visual config (`<Widget>Style` + factory theme presets like `obsidian()` and `light()`) from widget internals so callers never fork widget source to adjust colors, spacing, or typography.
+- **Controlled, uncontrolled, and external controller parity.** Support optional `value` (controlled), `initialValue` (uncontrolled), optional caller `TextEditingController` / `FocusNode`, `didUpdateWidget` synchronization, and callbacks (`onValueChanged`, `onSubmitted`, `onOpenChanged`).
+- **Strict ownership disposal.** Dispose *only* internally created controllers/focus nodes (`_internalController?.dispose()`); never dispose caller-supplied instances. Guard two-way text syncing (`_syncingText`) so `setState` never loops, and cancel timers cleanly in `dispose()`.
+- **No deprecated SDK APIs.** Avoid `.withOpacity(...)` (prefer `.withValues(alpha: ...)`), legacy Material2 styles, or implicit casts. Keep strict analyzer checks clean (`flutter analyze --fatal-infos`, TypeScript strict, SwiftLint).
+- **Complete public API docs.** Document every exported class, factory constructor, field, and style option clearly with dartdoc/JSDoc so package scores (`public_member_api_docs`) stay clean.
 
-## 4. Ergonomics, Safe Areas & Adaptive Bounds
+## 4. Token-Driven Light/Dark Parity & Visual Restraint
 
-- **48dp / 44pt minimum touch targets.** Even if a drag corner, clear button, or icon is `16px–20px` visually, wrap it in an expanded interactive hit box (`44–48dp` via padding / `HitTestBehavior.opaque` / `minimumSize`) so thumbs hit effortlessly.
-- **Zero `RenderFlex` or clipping bugs.** Wrap long paths, filenames, titles, and subtitles in `Expanded` / `Flexible` + `TextOverflow.ellipsis` or clean wrapping. Never place fixed-width horizontal clusters inside narrow mobile rows without wrapping (`Wrap`) or `LayoutBuilder` fallback.
-- **Respect `SafeArea` & dynamic text scaling.** Test against `1.3x–1.5x` accessibility text scale, system notch/home-indicator insets, and viewInsets (software keyboard pushing focused inputs cleanly above the fold without overflow stripes).
-- **Multi-viewport widget parity.** Every reusable mobile component must adapt cleanly across Phone (`375×812`), Tablet (`768×1024`), and Desktop/Web (`1280×800`) bounds without clipping or sprawling across 1200px full width.
+- **Read from semantic theme roles (`ColorScheme`), never raw hex locks.** Ensure every surface, foreground text, hint, outline hairline, and shadow derives from `Theme.of(context).colorScheme` or explicit `<Widget>Style` overrides so switching between Light and Dark never leaves invisible labels or harsh white blocks.
+- **Shallow container nesting.** Avoid cards nested inside bordered containers nested inside padded frames. Use subtle `1px` low-alpha hairlines (`outlineVariant`) or clean tonal surface steps instead.
+- **Optical pill and spacing hierarchy.** Maintain balanced padding (`horizontal > vertical` inside capsules), consistent radius stops, and focused typographic contrast.
 
-## 5. Clean Reusable Component API & Verification Gate
+## 5. Ergonomics, Safe Areas & Zero Overflow Guarantees
 
-- **Single self-contained entrypoint.** Parameterize strings, dimensions, colors, callbacks (`onChanged`, `onSubmitted`, `onOpenChanged`), controlled + uncontrolled values, and sensible defaults so dropping a single `.dart` / `.tsx` / `.swift` file into any project works cleanly.
-- **Separate reusable widget from interactive demo.** Ship the reusable component independently from the showcase screen (`component.dart` vs `demo.dart`), keeping theme toggles testable in demo mode.
-- **Pre-ship mobile proof:**
-  1. Static analysis strict clean (`dart format`, `flutter analyze --fatal-infos`, TypeScript strict, Swift/Kotlin lint).
-  2. Widget tests covering initial render, tap/expand/focus transitions, callback invocation, controlled state sync, and narrow constraint layout (`zero overflow`).
-  3. Capture real rendered Light & Dark screenshots at consistent showcase proportions (`16:10` or crisp device frames) rather than dummy placeholders.
+- **44–48dp minimum touch targets.** Keep interactive controls, small corner handles, clear icons, and close actions comfortably tappable even when their visible graphic is small (`16–20dp`).
+- **Eliminate `RenderFlex` and horizontal clip bugs.** Wrap narrow `Row` labels in `Expanded` / `Flexible` with `TextOverflow.ellipsis`, wrap multi-chip bars in `Wrap`, and switch layout topology cleanly via `LayoutBuilder` when constrained width shrinks (`< 360dp`).
+- **Respect `SafeArea`, `viewInsets`, and text scaling.** Verify screens under software keyboard open states, system display cutouts, and `1.3x–1.5x` accessibility font scales without clipped labels or overflow stripes.
+
+## 6. Separation of Demo vs Component & Pre-Ship Proof
+
+- **Separate `component.dart` from `demo.dart`.** Ship the reusable widget free of showcase chrome; expose an interactive `initialLightMode` toggle and realistic interactive harness inside `demo.dart` so previews can be tested in both themes.
+- **Mandatory verification before marking complete:**
+  1. Run code formatter (`dart format --set-exit-if-changed`) and strict analyzer (`flutter analyze --fatal-infos`).
+  2. Execute widget tests covering collapsed/expanded states, callback invocation, controlled `value` updates, disabled state handling, and narrow-width constraints (`320px–375px`) with zero layout overflow exceptions.
+  3. Capture genuine rendered `16:10` or device screenshots (`1024x640`+) in Light/Dark states directly from the live build instead of mockups or hand-drawn SVG stand-ins.

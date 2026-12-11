@@ -97,6 +97,7 @@ BANNED_PHRASES = (
     r"in conclusion",
     r"all (registry )?systems normal",
     r"phase 1 registry",
+    r"future (dart )?cli",
     r"drag frame",
 )
 
@@ -111,9 +112,11 @@ def scan_prose(path: Path, text: str) -> list[str]:
     prose_text = text
     if path.suffix in PROSE_EXTS:
         prose_text = re.sub(r"```.*?```", "", prose_text, flags=re.S)
+        prose_text = re.sub(r"`[^`\n]+`", "", prose_text)
     elif path.suffix in {".tsx", ".jsx", ".ts", ".js"}:
         prose_text = re.sub(r"/\*.*?\*/", "", prose_text, flags=re.S)
         prose_text = re.sub(r"//.*$", "", prose_text, flags=re.M)
+
     lower = prose_text.lower()
     words = re.findall(r"\b[\w'-]+\b", prose_text)
     word_count = max(1, len(words))
@@ -129,14 +132,14 @@ def scan_prose(path: Path, text: str) -> list[str]:
         if matches:
             findings.append(f"{path}: banned phrase matching /{phrase_pat}/")
 
-    em_dashes = text.count("—")
+    em_dashes = prose_text.count("—")
     allowed_em = max(1, word_count // 500)
     if em_dashes > allowed_em:
         findings.append(
             f"{path}: em-dash density too high ({em_dashes} em dashes in {word_count} words; max {allowed_em})"
         )
 
-    exclamations = text.count("!")
+    exclamations = prose_text.count("!")
     allowed_excl = max(1, word_count // 1000)
     if exclamations > allowed_excl and path.suffix in PROSE_EXTS:
         findings.append(
@@ -164,6 +167,9 @@ def scan_web(path: Path, text: str) -> list[str]:
     if re.search(r">\s*Drag frame\s*<|['\"]Drag frame['\"]", text):
         findings.append(f"{path}: floating 'Drag frame' overlay instruction over frame")
 
+    if re.search(r"fonts\.googleapis\.com", text):
+        findings.append(f"{path}: remote Google Fonts URL; prefer self-hosted woff2 via next/font/local")
+
     return findings
 
 
@@ -171,12 +177,21 @@ def scan_mobile(path: Path, text: str) -> list[str]:
     findings: list[str] = []
 
     if path.suffix == ".dart":
-        has_controller = bool(re.search(r"\b(AnimationController|TextEditingController|FocusNode|ScrollController)\b", text))
+        if ".withOpacity(" in text:
+            findings.append(f"{path}: deprecated .withOpacity(); use .withValues(alpha: ...)")
+
+        has_controller = bool(
+            re.search(r"\b(AnimationController|TextEditingController|FocusNode|ScrollController)\b", text)
+        )
         has_dispose = "void dispose()" in text
         if has_controller and not has_dispose:
             findings.append(f"{path}: allocates controller/FocusNode without override void dispose()")
 
-        if "AnimationController" in text and "SingleTickerProviderStateMixin" not in text and "TickerProviderStateMixin" not in text:
+        if (
+            "AnimationController" in text
+            and "SingleTickerProviderStateMixin" not in text
+            and "TickerProviderStateMixin" not in text
+        ):
             findings.append(f"{path}: uses AnimationController without TickerProviderStateMixin check")
 
     if re.search(r"good morning,\s*(alex|user|there)", text, re.I):
